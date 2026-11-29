@@ -21,29 +21,29 @@
   "quests_completed": [
     "SQL Raid: Restructure Indian Govt CPI Data"
   ],
-  "last_sync": "2026-11-28 16:17 AEDT",
+  "last_sync": "2026-11-29 15:19 AEDT",
   "daily_quests": [
     {
       "type": "SQL",
-      "title": "ASX 200 Volatility Ranking with Window Functions",
-      "description": "Using ASX 200 historical price data, calculate the 30-day rolling standard deviation of daily returns for each stock using window functions. Rank stocks by volatility within each month using ROW_NUMBER(). Identify the top 5 most volatile stocks in the most recent month. Expected output: columns for stock ticker, month, volatility rank, 30-day std dev, and closing price. Use a CTE to calculate daily returns (percentage change from previous day) before computing rolling statistics.",
-      "dataset": "ASX 200 Historical Stock Prices \u2014 Kaggle",
+      "title": "ASX 200 Volatility Rankings with Window Functions",
+      "description": "Using ASX 200 historical price data, calculate the 30-day rolling standard deviation of daily returns for each stock using window functions. Rank stocks by volatility within each month using ROW_NUMBER() and RANK(). Create a CTE to calculate daily returns (percentage change), then use another CTE to compute rolling volatility. Finally, identify the top 5 most volatile stocks each month and show their rank, stock symbol, volatility score, and the date range. Output should be ordered by month descending, then volatility descending.",
+      "dataset": "ASX 200 Historical Prices \u2014 Kaggle",
       "file_ext": ".sql"
     },
     {
       "type": "Python",
-      "title": "NSW Road Crash Data Cleaning and Feature Engineering",
-      "description": "Download NSW Road Crash data and clean it systematically: handle missing values in Crash Severity and Weather Condition columns (document your strategy), standardise date formats, remove duplicate records based on crash ID, and create new features including time-of-day categories (early morning 00-06, morning 06-12, afternoon 12-18, evening 18-24) and day-of-week. Output a cleaned CSV with all original columns plus new engineered features. Document any rows removed and reasoning in comments.",
+      "title": "NSW Road Crash Data Cleaning and Aggregation Pipeline",
+      "description": "Download NSW Road Crash Data (contains collision details, injuries, locations). Write a Python/pandas script that: (1) loads the CSV, (2) handles missing values in injury/fatality columns by filling with 0, (3) standardises suburb names to title case, (4) removes duplicate crash records based on crash ID and timestamp, (5) creates a new column 'severity_category' (fatal/serious injury/other injury/non-injury based on injury counts), (6) exports the cleaned dataset to a new CSV. Document your data quality checks and row counts before/after cleaning. Expected output: cleaned CSV file with 5+ new derived columns and a summary report of changes made.",
       "dataset": "NSW Road Crash Data \u2014 data.nsw.gov.au",
       "file_ext": ".py"
     },
     {
       "type": "Combined",
-      "title": "Australian Wine Production ETL Pipeline",
-      "description": "Build a mini ETL pipeline: (1) Use Python/pandas to fetch or load Australian wine production statistics by region and variety, clean column names (remove spaces, standardise case), handle any missing production volumes by forward-filling or regional averages, and export to a staging CSV. (2) Create a SQL schema with tables for regions, wine varieties, and production records. (3) Write a Python script to load the cleaned CSV into SQLite or PostgreSQL. (4) Write a SQL query using window functions to calculate year-over-year production growth per region and identify which regions increased production most significantly. Expected deliverables: cleaned CSV, SQL schema DDL, Python loader script, and analytical query results showing top growth regions.",
-      "dataset": "Australian Wine Production Statistics \u2014 Wine Australia (wineaustralia.com data)",
-      "file_ext": ".py + .sql"
+      "title": "Australian Wine Production Analysis: SQL Extraction + Python Transformation",
+      "description": "Complete a two-stage data engineering task: STAGE 1 (SQL): Query an Australian wine production database (or wine statistics dataset) to extract: total production volume by region and varietal, production trend over the last 5 years, and regions with >10% year-on-year growth. Export results to CSV. STAGE 2 (Python): Load the SQL output CSV, clean any formatting inconsistencies, calculate market share % by region, create a pivot table showing production by varietal across top 5 regions, identify emerging varietals (>50% growth in last 2 years), and generate a final summary CSV with top performers. Create a simple text report explaining which regions are growing fastest and why this matters for Australian wine exports.",
+      "dataset": "Australian Wine Production Statistics \u2014 wineaustralia.com or ABARES agriculture data",
+      "file_ext": ".sql, .py"
     }
   ],
-  "last_quest_date": "2026-11-28"
+  "last_quest_date": "2026-11-29"
 }
