@@ -21,29 +21,29 @@
   "quests_completed": [
     "SQL Raid: Restructure Indian Govt CPI Data"
   ],
-  "last_sync": "2026-12-05 15:58 AEDT",
+  "last_sync": "2026-12-06 15:38 AEDT",
   "daily_quests": [
     {
       "type": "SQL",
       "title": "ASX 200 Momentum Analysis with Window Functions",
-      "description": "Using ASX 200 historical price data, calculate a 20-day rolling average price and identify momentum shifts. For each stock, use ROW_NUMBER() to rank days by closing price within each stock partition, then LAG() to compare current closing price against the previous day. Create a CTE to filter only stocks where the price increased for 3+ consecutive days. Output: stock_code, date, closing_price, days_consecutive_increase, and percentage_gain_over_period. Sort by percentage_gain descending.",
-      "dataset": "ASX 200 Historical Prices \u2014 Kaggle",
+      "description": "Using ASX 200 historical price data, calculate a 20-day rolling average price and identify stocks that have crossed above their moving average in the last 5 trading days. Use window functions (AVG() OVER, ROW_NUMBER() OVER) and CTEs to: (1) Calculate the 20-day moving average for each stock, (2) Identify the most recent price relative to MA, (3) Flag stocks where price crossed above MA within last 5 days, (4) Rank these stocks by momentum (price % above MA). Return top 10 stocks with their current price, 20-day MA, and momentum rank.",
+      "dataset": "ASX 200 historical prices \u2014 Kaggle",
       "file_ext": ".sql"
     },
     {
       "type": "Python",
-      "title": "NSW Road Crash Data Cleanup & Feature Engineering",
-      "description": "Download NSW Road Crash Data (available from NSW government open data). Load the CSV into pandas. Handle missing values in columns like 'Speed_zone', 'Weather', and 'Lighting_condition' by researching typical distributions and imputing sensibly (not just dropping rows). Create new features: (1) hour_of_day extracted from crash_time, (2) is_night_time (true if between 20:00-06:00), (3) severity_score (ordinal encoding: fatal=4, serious=3, other=2, non-injury=1). Remove duplicate rows based on crash_id. Export cleaned data to a new CSV with descriptive column names (snake_case). Document any assumptions made in comments.",
-      "dataset": "NSW Road Crash Data \u2014 data.nsw.gov.au",
+      "title": "NSW Road Crash Data Cleaning & Aggregation Pipeline",
+      "description": "Download NSW Road Crash Data and build a data cleaning script using pandas that: (1) Loads the CSV, identifies missing values and data type mismatches, (2) Cleans location data by standardising LGA names and removing invalid coordinates, (3) Converts datetime fields correctly and extracts year/month/day_of_week, (4) Removes duplicate records based on crash ID and timestamp, (5) Aggregates crashes by LGA and severity level, (6) Outputs a cleaned CSV and a summary report showing crash counts by LGA, top 5 dangerous suburbs, and trend by day-of-week. Use data validation assertions to ensure data quality.",
+      "dataset": "NSW Road Crash Data \u2014 NSW Government (data.nsw.gov.au)",
       "file_ext": ".py"
     },
     {
       "type": "Combined",
-      "title": "Australian Weather Trends ETL Pipeline",
-      "description": "Build a mini ETL pipeline using Australian weather observations data. (1) Python: Load weather CSV from Bureau of Meteorology dataset (available via Kaggle or BoM), clean temperature and rainfall columns (handle missing values, convert units if needed), and filter for the last 12 months. Save to a SQLite database with schema: CREATE TABLE weather (station_id, state, date, temp_max, temp_min, rainfall_mm). (2) SQL: Query the database to find the top 5 stations by average max temperature in the last 90 days, then use a CTE to calculate the temperature anomaly (actual - 30-year average) for each. If 30-year average isn't in the dataset, use the overall average in your dataset as baseline. Output: station_id, state, avg_temp_90d, anomaly_degrees, rank. (3) Validation: Write a Python script to verify record counts match between CSV input and database, and generate a summary report.",
-      "dataset": "Australian Weather Observations \u2014 Bureau of Meteorology (Kaggle: jsphyg) or BoM",
-      "file_ext": ".py + .sql"
+      "title": "Australian Wine Production End-to-End Analysis",
+      "description": "Build an end-to-end pipeline combining Python and SQL: (1) Use pandas to fetch or load Australian wine production statistics by region/vintage, clean the data (handle missing regions, convert volume units to consistent format, validate vintage years), and load into a local SQLite database as a 'wine_production' table, (2) Write SQL queries to calculate: cumulative production by region over time using window functions (SUM() OVER PARTITION BY region ORDER BY vintage), year-over-year growth rates using LAG(), and identify the top 3 growth regions in the last 5 years, (3) Export results to CSV and create a summary report showing regional trends, production volatility (coefficient of variation), and forecast if certain regions are growing/declining. Expected output: cleaned data in SQLite, SQL query results CSV, and summary insights document.",
+      "dataset": "Australian wine production statistics \u2014 Wine Australia or ABS",
+      "file_ext": ".py"
     }
   ],
-  "last_quest_date": "2026-12-05"
+  "last_quest_date": "2026-12-06"
 }
