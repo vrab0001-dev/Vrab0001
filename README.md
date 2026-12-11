@@ -13,7 +13,7 @@
 | 🎖️ Title | Data Cadet |
 | ⚡ Level | 1 |
 | 💠 Total XP | 9  |
-| 📅 Last Sync | 2026-12-10 22:51 AEDT |
+| 📅 Last Sync | 2026-12-11 23:35 AEDT |
 
 **XP Progress:** `██████████████████░░ 9/10 XP`
 
@@ -30,17 +30,17 @@
 
 <!-- VRAB_QUESTS_START -->
 - [ ] 🗄️ **SQL Quest:** ASX 200 Momentum Analysis with Window Functions
-  _Using ASX 200 historical price data, calculate a 20-day rolling average price and identify stocks where the current price exceeds the rolling average by more than 5%. Use window functions (AVG() OVER) to compute rolling averages partitioned by stock ticker, ordered by date. Then use LAG() to compare current price against the 20-day average. Return ticker, date, closing_price, rolling_avg_20d, and price_vs_avg_pct for all records where the spread exceeds 5%. Order results by ticker and date._
+  _Using ASX 200 historical price data, calculate a 20-day rolling average price for each stock ticker using window functions. Then, using a CTE, identify stocks where the current closing price is at least 5% above their 20-day rolling average (momentum signal). Rank these momentum stocks by their price-to-rolling-average ratio in descending order. Return: ticker, current_close, rolling_avg_20d, momentum_ratio, momentum_rank. Filter for the last trading date in your dataset._
   📦 Dataset: `ASX 200 Historical Stock Prices — Kaggle`
-  📁 Submit as: `quest1_2026-12-10.sql`
-- [ ] 🐍 **Python Quest:** NSW Road Crash Data Cleaning & Severity Classification
-  _Download NSW Road Crash Data and perform the following: (1) Load the CSV and inspect for missing values in crash_type, severity, and speed_zone columns; (2) Remove rows where severity is null or unknown; (3) Create a new column 'injury_risk_level' using a mapping: severity='Fatal' → 'Critical', severity='Serious injury' → 'High', severity='Non-injury' → 'Low'; (4) Fill missing speed_zone values with 'Unknown'; (5) Export the cleaned dataset to a new CSV file. Provide a summary report showing row counts before/after cleaning and value distribution for injury_risk_level._
+  📁 Submit as: `quest1_2026-12-11.sql`
+- [ ] 🐍 **Python Quest:** NSW Road Crash Data Cleaning & Severity Categorisation
+  _Load NSW Road Crash Data (CSV) and perform the following: (1) Handle missing values in injury_type and severity columns by imputing with 'Unknown'. (2) Create a new column crash_severity_category by mapping crash_severity_score (0–100) into brackets: 'Minor' (0–20), 'Moderate' (21–50), 'Severe' (51–80), 'Fatal' (81–100). (3) Remove duplicate crash records (keep first occurrence). (4) Filter for crashes in Sydney LGA only. (5) Save the cleaned dataset to a new CSV file. Output the shape of the final dataset and display the value counts for the new severity_category column._
   📦 Dataset: `NSW Road Crash Data — data.nsw.gov.au`
-  📁 Submit as: `quest2_2026-12-10.py`
-- [ ] ⚡ **Combined Quest:** Australian Wine Production ETL Pipeline
-  _Build a Python script that: (1) Fetches or loads Australian wine production data by region and vintage year (from Wine Australia or Kaggle); (2) Uses pandas to clean the data (handle missing values, standardise region names, convert volume to numeric); (3) Exports cleaned data to a CSV; (4) Creates a SQLite database and loads the cleaned data into a 'wine_production' table; (5) Runs a SQL query to rank regions by total production volume across all years, calculate year-over-year growth percentage using LAG(), and identify the top 5 regions by average production. Output the SQL results to a CSV report. Expected deliverables: cleaned CSV, SQLite database, and final ranking report._
-  📦 Dataset: `Australian Wine Production Statistics — Wine Australia`
-  📁 Submit as: `quest3_2026-12-10.py`
+  📁 Submit as: `quest2_2026-12-11.py`
+- [ ] ⚡ **Python + SQL Quest:** Australian Weather Trends ETL Pipeline
+  _Build a mini ETL pipeline: (1) Download or load Australian Weather Observations data (Bureau of Meteorology / Kaggle). (2) Use Python/pandas to clean the data: convert temperature columns to float, handle missing values in rainfall_mm and wind_speed_kmh, standardise date formats to YYYY-MM-DD. (3) Create a SQLite database and load the cleaned data into a weather_observations table. (4) Write a SQL query to calculate monthly average temperature and total rainfall for each city. Use a window function to rank cities by average temperature for each month (coldest to hottest). (5) Export the query result to a CSV file. Show the top 5 rows of the output._
+  📦 Dataset: `Australian Weather Observations — Bureau of Meteorology (via Kaggle as jsphyg Australian Weather)`
+  📁 Submit as: `quest3_2026-12-11.py`
 <!-- VRAB_QUESTS_END -->
 
 ---
