@@ -13,7 +13,7 @@
 | 🎖️ Title | Data Cadet |
 | ⚡ Level | 1 |
 | 💠 Total XP | 9  |
-| 📅 Last Sync | 2026-12-12 23:45 AEDT |
+| 📅 Last Sync | 2026-12-13 21:34 AEDT |
 
 **XP Progress:** `██████████████████░░ 9/10 XP`
 
@@ -29,18 +29,18 @@
 ### 📜 DAILY QUEST LOG
 
 <!-- VRAB_QUESTS_START -->
-- [ ] 🗄️ **SQL Quest:** ASX 200 Momentum Tracking with Window Functions
-  _Using ASX 200 historical price data, calculate a 20-day moving average and identify momentum shifts. Create a CTE to rank each stock by daily percentage change, then use LAG() to compare today's closing price against the previous day. Output: For the top 10 stocks by volume, show Date, Stock Symbol, Close Price, 20-day Moving Average, Daily % Change, and a column flagging whether momentum increased or decreased from the previous day. Order by Date descending and Stock Symbol ascending._
-  📦 Dataset: `ASX 200 Historical Prices — Kaggle`
-  📁 Submit as: `quest1_2026-12-12.sql`
-- [ ] 🐍 **Python Quest:** NSW Road Crash Data Cleaning & Risk Scoring
-  _Download NSW Road Crash Data (provided as CSV from data.nsw.gov.au). Clean the dataset by: (1) Removing rows with missing Severity or Location coordinates, (2) Standardizing date formats to YYYY-MM-DD, (3) Handling categorical inconsistencies in Crash Type (e.g., 'Pedestrian Accident' vs 'Pedestrian'), (4) Creating a Risk Score column (0-100) based on number of vehicles involved and severity level. Output: A cleaned CSV with 5 additional columns (standardized_date, clean_crash_type, vehicles_count_verified, severity_code, risk_score) and a summary report showing % of rows removed, top 5 crash types by frequency, and average risk score by Local Government Area._
+- [ ] 🗄️ **SQL Quest:** ASX 200 Volatility Rankings with Window Functions
+  _Using ASX 200 historical price data, calculate the 30-day rolling standard deviation of daily returns for each stock using window functions. Rank stocks by volatility within each month using ROW_NUMBER() and RANK(). Filter for stocks that appeared in the top 10 most volatile in at least 2 months during the dataset period. Expected output: stock_code, month, volatility_rank, rolling_std_dev, appearance_count. Use a CTE to calculate daily returns (percentage change from previous close), then another CTE for 30-day rolling std dev, then final query with window functions to rank and filter._
+  📦 Dataset: `ASX 200 historical prices — Kaggle`
+  📁 Submit as: `quest1_2026-12-13.sql`
+- [ ] 🐍 **Python Quest:** NSW Road Crash Data Cleaning and Feature Engineering
+  _Download NSW Road Crash Data and perform comprehensive data cleaning: handle missing values in Crash_Year, Crash_Month, Crash_Day_of_Week, Severity, Speed_Zone; remove duplicates; standardise text fields (uppercase for Suburb, Local_Government_Area); create new features: is_weekend (boolean from day_of_week), is_peak_hour (boolean from time, 7-9am and 4-6pm), severity_level_encoded (ordinal: Fatal=4, Serious=3, Other=2, Non-injury=1). Export cleaned dataset as CSV. Expected output: cleaned_crashes_[date].csv with no missing values in key columns, new feature columns, and a data quality report showing: rows removed, columns with nulls before/after, data types._
   📦 Dataset: `NSW Road Crash Data — data.nsw.gov.au`
-  📁 Submit as: `quest2_2026-12-12.py`
+  📁 Submit as: `quest2_2026-12-13.py`
 - [ ] ⚡ **Combined Quest:** Australian Weather Anomaly Detection Pipeline
-  _Build an end-to-end pipeline: (1) Use Python/pandas to load Australian Weather observations data (Bureau of Meteorology dataset from Kaggle), clean temperature and rainfall columns, and calculate monthly statistics by location (mean temp, total rainfall, record highs/lows). (2) Export cleaned monthly aggregates to a SQL database or intermediate CSV. (3) Write SQL queries to: identify locations with temperature anomalies (>2 standard deviations from 10-year mean using window functions), rank months by rainfall deviation, and generate a report of the top 5 anomalous weather events by location and date. Expected output: A Python script that orchestrates the cleaning, a CSV of monthly aggregates, and a SQL script that produces a final anomaly report with Location, Month, Anomaly Type, Deviation Magnitude, and Rank._
-  📦 Dataset: `Australian Weather Observations — Bureau of Meteorology (Kaggle: jsphyg Australian Weather)`
-  📁 Submit as: `quest3_2026-12-12.py`
+  _Build a Python-to-SQL pipeline using Australian weather observations data: (1) Python: load weather CSV (temperature, rainfall, wind speed, location, date), clean missing values using forward-fill for time series data, calculate monthly aggregates (mean temp, total rainfall, max wind), save to staging CSV. (2) SQL: create a schema with tables for raw_weather and monthly_aggregates; load staging data; use window functions (LAG, LEAD) to calculate month-over-month temperature and rainfall anomalies compared to 10-year rolling average; identify months where anomaly > 2 standard deviations from mean using window functions; query final results showing: location, date, temperature_anomaly, rainfall_anomaly, is_anomaly (boolean). Expected deliverables: Python script with error handling, SQL schema creation and analytical queries, output CSV with anomaly flags for each location-month combination._
+  📦 Dataset: `Australian Weather observations — Bureau of Meteorology / Kaggle (jsphyg)`
+  📁 Submit as: `quest3_2026-12-13.py`
 <!-- VRAB_QUESTS_END -->
 
 ---
