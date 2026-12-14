@@ -13,7 +13,7 @@
 | 🎖️ Title | Data Cadet |
 | ⚡ Level | 1 |
 | 💠 Total XP | 9  |
-| 📅 Last Sync | 2026-12-13 21:34 AEDT |
+| 📅 Last Sync | 2026-12-14 22:18 AEDT |
 
 **XP Progress:** `██████████████████░░ 9/10 XP`
 
@@ -29,18 +29,18 @@
 ### 📜 DAILY QUEST LOG
 
 <!-- VRAB_QUESTS_START -->
-- [ ] 🗄️ **SQL Quest:** ASX 200 Volatility Rankings with Window Functions
-  _Using ASX 200 historical price data, calculate the 30-day rolling standard deviation of daily returns for each stock using window functions. Rank stocks by volatility within each month using ROW_NUMBER() and RANK(). Filter for stocks that appeared in the top 10 most volatile in at least 2 months during the dataset period. Expected output: stock_code, month, volatility_rank, rolling_std_dev, appearance_count. Use a CTE to calculate daily returns (percentage change from previous close), then another CTE for 30-day rolling std dev, then final query with window functions to rank and filter._
-  📦 Dataset: `ASX 200 historical prices — Kaggle`
-  📁 Submit as: `quest1_2026-12-13.sql`
-- [ ] 🐍 **Python Quest:** NSW Road Crash Data Cleaning and Feature Engineering
-  _Download NSW Road Crash Data and perform comprehensive data cleaning: handle missing values in Crash_Year, Crash_Month, Crash_Day_of_Week, Severity, Speed_Zone; remove duplicates; standardise text fields (uppercase for Suburb, Local_Government_Area); create new features: is_weekend (boolean from day_of_week), is_peak_hour (boolean from time, 7-9am and 4-6pm), severity_level_encoded (ordinal: Fatal=4, Serious=3, Other=2, Non-injury=1). Export cleaned dataset as CSV. Expected output: cleaned_crashes_[date].csv with no missing values in key columns, new feature columns, and a data quality report showing: rows removed, columns with nulls before/after, data types._
+- [ ] 🗄️ **SQL Quest:** ASX 200 Momentum Rankings with Window Functions
+  _Using ASX 200 historical price data, calculate the 30-day price momentum for each stock. Use window functions (ROW_NUMBER, LAG) to rank stocks by momentum within each sector. Write a CTE that identifies the top 5 momentum gainers and top 5 momentum losers for the most recent trading date. Output should include: stock_code, sector, current_price, price_30_days_ago, momentum_pct, momentum_rank_in_sector, and trading_date._
+  📦 Dataset: `ASX 200 Historical Stock Prices — Kaggle`
+  📁 Submit as: `quest1_2026-12-14.sql`
+- [ ] 🐍 **Python Quest:** NSW Road Crash Data Cleaning & Risk Score Pipeline
+  _Download NSW Road Crash Data and build a data cleaning pipeline in pandas that: (1) handles missing values in severity, crash_type, and location columns; (2) standardises inconsistent suburb/council names using fuzzy matching; (3) creates a risk_score column based on severity, crash_type frequency, and time_of_day; (4) exports cleaned data to CSV with metadata (rows processed, nulls handled, transformations applied). Write the script with logging to track each cleaning step._
   📦 Dataset: `NSW Road Crash Data — data.nsw.gov.au`
-  📁 Submit as: `quest2_2026-12-13.py`
-- [ ] ⚡ **Combined Quest:** Australian Weather Anomaly Detection Pipeline
-  _Build a Python-to-SQL pipeline using Australian weather observations data: (1) Python: load weather CSV (temperature, rainfall, wind speed, location, date), clean missing values using forward-fill for time series data, calculate monthly aggregates (mean temp, total rainfall, max wind), save to staging CSV. (2) SQL: create a schema with tables for raw_weather and monthly_aggregates; load staging data; use window functions (LAG, LEAD) to calculate month-over-month temperature and rainfall anomalies compared to 10-year rolling average; identify months where anomaly > 2 standard deviations from mean using window functions; query final results showing: location, date, temperature_anomaly, rainfall_anomaly, is_anomaly (boolean). Expected deliverables: Python script with error handling, SQL schema creation and analytical queries, output CSV with anomaly flags for each location-month combination._
-  📦 Dataset: `Australian Weather observations — Bureau of Meteorology / Kaggle (jsphyg)`
-  📁 Submit as: `quest3_2026-12-13.py`
+  📁 Submit as: `quest2_2026-12-14.py`
+- [ ] ⚡ **Combined Quest:** Great Barrier Reef Coral Bleaching Trend Analysis
+  _Combine Python and SQL to analyse reef health data: (1) In Python: load Great Barrier Reef monitoring data from AIMS, clean bleaching severity scores, aggregate by reef_zone and year; (2) Export to SQLite database; (3) In SQL: use window functions to calculate year-over-year change in bleaching severity, identify zones with accelerating bleaching trends, and rank zones by deterioration rate; (4) Return final dataset with: reef_zone, year, bleaching_severity, yoy_change_pct, deterioration_rank, and 3yr_trend_direction (improving/stable/declining). Create a summary report showing which reef zones are of highest concern._
+  📦 Dataset: `Great Barrier Reef Monitoring Data — aims.gov.au`
+  📁 Submit as: `quest3_2026-12-14.py`
 <!-- VRAB_QUESTS_END -->
 
 ---
