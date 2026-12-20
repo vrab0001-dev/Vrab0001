@@ -13,7 +13,7 @@
 | 🎖️ Title | Data Cadet |
 | ⚡ Level | 1 |
 | 💠 Total XP | 9  |
-| 📅 Last Sync | 2026-12-19 13:54 AEDT |
+| 📅 Last Sync | 2026-12-20 13:39 AEDT |
 
 **XP Progress:** `██████████████████░░ 9/10 XP`
 
@@ -29,18 +29,18 @@
 ### 📜 DAILY QUEST LOG
 
 <!-- VRAB_QUESTS_START -->
-- [ ] 🗄️ **SQL Quest:** ASX 200 Momentum Ranking with Window Functions
-  _Using ASX 200 historical price data, calculate the 30-day price momentum for each stock. Use window functions (LAG, ROW_NUMBER) to rank stocks by momentum within each trading day. Create a CTE to isolate the top 10 momentum gainers for each day in the last quarter. Expected output: a table showing date, stock symbol, closing price, 30-day price change percentage, and daily rank (1-10) ordered by rank._
+- [ ] 🗄️ **SQL Quest:** ASX 200 Volatility Rankings with Window Functions
+  _Using ASX 200 historical price data, calculate the 30-day rolling standard deviation of daily returns for each stock. Use window functions (ROW_NUMBER, LAG) to identify the top 10 most volatile stocks and their volatility ranking over the last trading month. Include stock symbol, current price, 30-day volatility score, and volatility rank. Order by volatility descending. Expected output: table with 10 rows showing volatile ASX stocks with their metrics._
   📦 Dataset: `ASX 200 Historical Prices — Kaggle`
-  📁 Submit as: `quest1_2026-12-19.sql`
-- [ ] 🐍 **Python Quest:** NSW Road Crash Data Cleaning & Risk Score Automation
-  _Download NSW Road Crash Data (contains crash records with location, time, severity, vehicle type). Write a Python script using pandas to: (1) clean missing values in crash severity and location columns; (2) standardise date/time formats; (3) create a risk score (1-10) based on number of vehicles, speed zone, and time of day; (4) export cleaned data with risk scores to a new CSV. Expected output: a cleaned CSV file with 5+ additional engineered columns, no nulls in critical fields, and a risk_score column._
+  📁 Submit as: `quest1_2026-12-20.sql`
+- [ ] 🐍 **Python Quest:** NSW Road Crash Data Cleaning & Aggregation Pipeline
+  _Download NSW Road Crash Data (contains crash location, severity, vehicle type, weather conditions). Write a Python script using pandas that: (1) loads the CSV, (2) handles missing values in severity and weather columns by forward-filling then dropping nulls, (3) standardises suburb names to title case, (4) creates a new column 'crash_hour' extracted from timestamp, (5) filters crashes with severity='Fatal' or 'Serious injury', (6) exports cleaned data to a new CSV. Expected output: cleaned CSV file with ~500-1000 rows, no nulls in key columns, ready for analysis._
   📦 Dataset: `NSW Road Crash Data — data.nsw.gov.au`
-  📁 Submit as: `quest2_2026-12-19.py`
-- [ ] ⚡ **Combined Quest:** Great Barrier Reef Monitoring Pipeline: SQL + Python Automation
-  _Build a mini data pipeline: (1) Download Great Barrier Reef monitoring data (coral health, bleaching events, water temperature). (2) Use Python + pandas to load, clean, and validate the data (remove duplicates, handle missing temperature readings, standardise location names). (3) Create a SQLite database and load the cleaned data into two tables: reef_observations and bleaching_events. (4) Write SQL queries to: identify reefs with declining health scores over the last 12 months (use window functions); calculate average water temperature by region and bleaching severity (use GROUP BY + HAVING); rank regions by risk. (5) Export results to CSV. Expected output: a SQLite database, cleaned CSV input, and three result CSVs showing health trends, temperature analysis, and risk rankings._
-  📦 Dataset: `Great Barrier Reef Monitoring Data — aims.gov.au`
-  📁 Submit as: `quest3_2026-12-19.py`
+  📁 Submit as: `quest2_2026-12-20.py`
+- [ ] ⚡ **Combined Quest:** Weather Impact on Road Crashes: Python ETL + SQL Analytics
+  _Combine NSW Road Crash Data with Australian Bureau of Meteorology weather observations. (1) Use Python/pandas to load crash data and weather CSV, merge on date and location (fuzzy matching on suburb), handle missing weather records. (2) Export merged dataset to a new CSV. (3) Write SQL queries on the merged data to: find the top 5 weather conditions with highest crash frequency, calculate average crash severity by weather type using GROUP BY and HAVING, rank weather conditions by crash count using RANK() window function. Expected output: (a) merged CSV file, (b) SQL query results showing 5 rows of weather-crash correlations with counts and severity averages._
+  📦 Dataset: `NSW Road Crash Data — data.nsw.gov.au + Australian Weather Observations — Bureau of Meteorology / Kaggle`
+  📁 Submit as: `quest3_2026-12-20.py`
 <!-- VRAB_QUESTS_END -->
 
 ---
