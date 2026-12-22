@@ -21,29 +21,29 @@
   "quests_completed": [
     "SQL Raid: Restructure Indian Govt CPI Data"
   ],
-  "last_sync": "2026-12-21 13:55 AEDT",
+  "last_sync": "2026-12-22 15:40 AEDT",
   "daily_quests": [
     {
       "type": "SQL",
-      "title": "ASX 200 Volatility Ranking with Window Functions",
-      "description": "Using ASX 200 historical price data, calculate the 30-day rolling standard deviation of daily returns for each stock using window functions. Rank stocks by volatility within each month using ROW_NUMBER() and RANK(). Create a CTE to identify the top 5 most volatile stocks for each month in 2025. Expected output: monthly rankings with stock symbol, volatility score, and rank position.",
+      "title": "ASX 200 Volatility Rankings with Window Functions",
+      "description": "Using ASX 200 historical price data, calculate the 30-day rolling standard deviation of daily returns for each stock using window functions. Rank stocks by volatility within each month using ROW_NUMBER(). Identify the top 5 most volatile stocks for each month in 2025. Expected output: month, stock_code, volatility_rank, rolling_std_dev, ordered by month and rank. Use a CTE to calculate daily returns (percentage change), then a second CTE for rolling statistics.",
       "dataset": "ASX 200 Historical Stock Prices \u2014 Kaggle",
       "file_ext": ".sql"
     },
     {
       "type": "Python",
-      "title": "NSW Road Crash Data Cleaning & Aggregation Pipeline",
-      "description": "Download NSW Road Crash Data and perform end-to-end cleaning: handle missing values in severity and location fields, standardise date formats, remove duplicates, and categorise crash types. Use pandas to aggregate crashes by Local Government Area and crash severity. Generate a summary CSV showing crash counts, injury rates, and fatality percentages per LGA for 2024. Validate data quality and document any anomalies found.",
+      "title": "NSW Road Crash Data Cleaning & Feature Engineering",
+      "description": "Download NSW Road Crash Data (contains crash records with temporal, geographic, and severity columns). Clean the dataset by: (1) handling missing values in Crash_Type and Severity columns using mode imputation, (2) converting Crash_Date to datetime and extracting hour_of_day and day_of_week features, (3) standardising Location postcodes to uppercase and removing duplicates, (4) filtering for crashes in Greater Sydney only. Export cleaned dataset to CSV. Expected output: a cleaned CSV with 15+ columns including temporal features, with at least 80% data completeness.",
       "dataset": "NSW Road Crash Data \u2014 data.nsw.gov.au",
       "file_ext": ".py"
     },
     {
       "type": "Combined",
-      "title": "Australian Weather Trends & Climate Anomaly Detection",
-      "description": "Load Bureau of Meteorology observation data (temperature, rainfall) for a major Australian city. Use Python pandas to calculate 10-year rolling averages and detect anomalies (readings beyond 2 standard deviations). Create a cleaned dataset and load it into SQLite. Query using SQL window functions (LAG, LEAD) to identify consecutive days exceeding temperature thresholds and calculate anomaly frequency by season. Output: anomaly summary report with dates, magnitudes, and seasonal patterns.",
-      "dataset": "Australian Weather Observations \u2014 Bureau of Meteorology / Kaggle (jsphyg)",
+      "title": "Australian Weather Patterns: SQL + Python Pipeline",
+      "description": "Build a data pipeline: (1) Using Python/pandas, download Australian Bureau of Meteorology weather observations (temperature, rainfall, wind speed) for a major city like Sydney for the past 2 years. Clean missing values and standardise column names (snake_case). Save to a local SQLite database. (2) In SQL, create a query using window functions (LAG, LEAD) to calculate 7-day moving average temperature and identify anomalies (days where temp differs by >3\u00b0C from previous day). Use a CTE to rank the top 10 anomalous days by magnitude. (3) Return results sorted by date with columns: date, temp, 7day_moving_avg, temp_change, anomaly_rank. Expected output: a CSV report of identified weather anomalies.",
+      "dataset": "Australian Weather Observations \u2014 Bureau of Meteorology (Kaggle jsphyg dataset)",
       "file_ext": ".py"
     }
   ],
-  "last_quest_date": "2026-12-21"
+  "last_quest_date": "2026-12-22"
 }
