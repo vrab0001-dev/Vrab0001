@@ -13,7 +13,7 @@
 | 🎖️ Title | Data Cadet |
 | ⚡ Level | 1 |
 | 💠 Total XP | 9  |
-| 📅 Last Sync | 2026-12-25 14:41 AEDT |
+| 📅 Last Sync | 2026-12-26 14:39 AEDT |
 
 **XP Progress:** `██████████████████░░ 9/10 XP`
 
@@ -29,18 +29,18 @@
 ### 📜 DAILY QUEST LOG
 
 <!-- VRAB_QUESTS_START -->
-- [ ] 🗄️ **SQL Quest:** ASX 200 Volatility Rankings with Window Functions
-  _Using ASX 200 historical price data, calculate the 30-day rolling standard deviation of daily returns for each stock using window functions. Rank stocks by volatility within each month using RANK() OVER(), and identify the top 5 most volatile stocks in the latest month. Use a CTE to first calculate daily returns (percentage change), then apply window functions to compute rolling volatility. Expected output: stock_code, trading_date, daily_return, rolling_volatility, volatility_rank, month_year._
-  📦 Dataset: `ASX 200 historical prices — Kaggle`
-  📁 Submit as: `quest1_2026-12-25.sql`
-- [ ] 🐍 **Python Quest:** NSW Road Crash Data Cleaning & Aggregation Pipeline
-  _Download NSW Road Crash Data and build a Python pandas script to: (1) clean the dataset by handling missing values in crash severity, location coordinates, and vehicle type columns; (2) standardise datetime formats and extract year, month, and day of week; (3) remove duplicate records based on crash ID; (4) filter for crashes in 2024 only; (5) aggregate crashes by local government area (LGA) and severity level; (6) export the cleaned and aggregated data to a new CSV file. Document any data quality issues found. Expected output: cleaned_crashes_2024_by_lga.csv with columns: lga, severity, crash_count, date_range._
+- [ ] 🗄️ **SQL Quest:** ASX 200 Momentum Tracking with Window Functions
+  _Using ASX 200 historical price data, calculate a 20-day rolling average price and momentum indicator for each stock. Create a CTE that ranks stocks by their price momentum (current price vs. 20-day average) within each trading date. Then identify the top 5 and bottom 5 momentum stocks for the most recent date in your dataset. Use window functions ROW_NUMBER() or RANK() to assign rankings. Expected output: A result set with columns: Date, Stock_Symbol, Current_Price, MA_20Day, Momentum_Percent, Momentum_Rank, sorted by momentum descending._
+  📦 Dataset: `ASX 200 Historical Prices — Kaggle`
+  📁 Submit as: `quest1_2026-12-26.sql`
+- [ ] 🐍 **Python Quest:** NSW Road Crash Data Cleaning & Risk Scoring Pipeline
+  _Download NSW Road Crash Data (contains crash records with location, severity, vehicle count, weather conditions). Write a Python/pandas script to: (1) Clean missing values in severity and weather columns using mode/forward-fill strategies; (2) Standardise location names (strip whitespace, convert to title case); (3) Create a risk score feature as a weighted combination of severity (40%), vehicle count (30%), and weather hazard level (30%); (4) Flag high-risk crashes (risk_score > 75th percentile); (5) Export cleaned data to a CSV file. Document your cleaning decisions in comments. Expected output: A cleaned CSV with 15+ columns including the new risk_score and high_risk_flag columns._
   📦 Dataset: `NSW Road Crash Data — data.nsw.gov.au`
-  📁 Submit as: `quest2_2026-12-25.py`
-- [ ] ⚡ **Combined Quest:** Great Barrier Reef Monitoring Dashboard: Data Pipeline
-  _Build an end-to-end pipeline combining Python and SQL: (1) Use Python + pandas to download and clean Great Barrier Reef monitoring data (temperature, coral bleaching index, survey dates, reef location); (2) standardise location data (latitude/longitude) and handle missing bleaching measurements; (3) load the cleaned data into a SQLite database with appropriate schema (reef_id as primary key, survey_date, temperature, bleaching_index, location); (4) write SQL queries to: identify reefs with temperature increases > 1.5°C year-over-year (using LAG window function), rank reefs by bleaching severity within each quarter, and calculate a 12-month rolling average of bleaching index by reef zone. Expected deliverables: (a) Python script (data_pipeline.py) showing extraction, cleaning, loading; (b) SQL queries file (reef_analysis.sql) with the three analytical queries; (c) summary CSV: reef_id, zone, latest_temperature, bleaching_risk_level, trend._
-  📦 Dataset: `Great Barrier Reef Monitoring Data — aims.gov.au`
-  📁 Submit as: `quest3_2026-12-25.py`
+  📁 Submit as: `quest2_2026-12-26.py`
+- [ ] ⚡ **Python + SQL Quest:** Australian Wine Production ETL: Load, Transform, Query
+  _Build a mini ETL pipeline: (1) Download Australian wine production data (vintage, region, variety, production volume); (2) Use Python/pandas to clean the data, handle missing values, convert units to consistent format (e.g., litres), and create a derived column for production efficiency (volume per region); (3) Load the cleaned data into a SQLite database (create table schema); (4) Write SQL queries to: find the top 3 wine varieties by total production volume, calculate region-wise average production over time using a window function, and identify regions with year-over-year production growth. Expected output: SQLite .db file + a Python script with inline SQL queries + results showing top varieties, regional trends, and growth analysis._
+  📦 Dataset: `Australian Wine Production Statistics — Wine Australia (wineaustralia.com data)`
+  📁 Submit as: `quest3_2026-12-26.py`
 <!-- VRAB_QUESTS_END -->
 
 ---
