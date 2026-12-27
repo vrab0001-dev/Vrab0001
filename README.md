@@ -13,7 +13,7 @@
 | 🎖️ Title | Data Cadet |
 | ⚡ Level | 1 |
 | 💠 Total XP | 9  |
-| 📅 Last Sync | 2026-12-26 14:39 AEDT |
+| 📅 Last Sync | 2026-12-27 14:10 AEDT |
 
 **XP Progress:** `██████████████████░░ 9/10 XP`
 
@@ -29,18 +29,18 @@
 ### 📜 DAILY QUEST LOG
 
 <!-- VRAB_QUESTS_START -->
-- [ ] 🗄️ **SQL Quest:** ASX 200 Momentum Tracking with Window Functions
-  _Using ASX 200 historical price data, calculate a 20-day rolling average price and momentum indicator for each stock. Create a CTE that ranks stocks by their price momentum (current price vs. 20-day average) within each trading date. Then identify the top 5 and bottom 5 momentum stocks for the most recent date in your dataset. Use window functions ROW_NUMBER() or RANK() to assign rankings. Expected output: A result set with columns: Date, Stock_Symbol, Current_Price, MA_20Day, Momentum_Percent, Momentum_Rank, sorted by momentum descending._
-  📦 Dataset: `ASX 200 Historical Prices — Kaggle`
-  📁 Submit as: `quest1_2026-12-26.sql`
-- [ ] 🐍 **Python Quest:** NSW Road Crash Data Cleaning & Risk Scoring Pipeline
-  _Download NSW Road Crash Data (contains crash records with location, severity, vehicle count, weather conditions). Write a Python/pandas script to: (1) Clean missing values in severity and weather columns using mode/forward-fill strategies; (2) Standardise location names (strip whitespace, convert to title case); (3) Create a risk score feature as a weighted combination of severity (40%), vehicle count (30%), and weather hazard level (30%); (4) Flag high-risk crashes (risk_score > 75th percentile); (5) Export cleaned data to a CSV file. Document your cleaning decisions in comments. Expected output: A cleaned CSV with 15+ columns including the new risk_score and high_risk_flag columns._
+- [ ] 🗄️ **SQL Quest:** ASX 200 Volatility Ranking with Window Functions
+  _Using ASX 200 historical price data, calculate the 30-day rolling volatility (standard deviation of daily returns) for each stock. Use window functions to rank stocks by volatility within each month, identifying the top 5 most volatile stocks per month. Include a CTE to calculate daily percentage returns first, then apply ROW_NUMBER() to rank volatility tiers. Expected output: stock_code, trading_date, monthly_rank, volatility_30day, ordered by date and rank._
+  📦 Dataset: `ASX 200 Historical Stock Prices — Kaggle`
+  📁 Submit as: `quest1_2026-12-27.sql`
+- [ ] 🐍 **Python Quest:** NSW Road Crash Data Cleaning & Aggregation Pipeline
+  _Download NSW Road Crash Data and build a Python script using pandas to: (1) load the CSV, (2) handle missing values in Severity and Crash_Type columns using mode imputation, (3) standardise Street names (strip whitespace, convert to title case), (4) create a new column Crash_Hour from Crash_Time, (5) filter crashes with Injury_Count > 0, (6) group by LGA and Crash_Hour to find peak crash hours per local government area, (7) export results to crash_summary.csv. Expected output: LGA, Crash_Hour, Injury_Count_Total, Crash_Count._
   📦 Dataset: `NSW Road Crash Data — data.nsw.gov.au`
-  📁 Submit as: `quest2_2026-12-26.py`
-- [ ] ⚡ **Python + SQL Quest:** Australian Wine Production ETL: Load, Transform, Query
-  _Build a mini ETL pipeline: (1) Download Australian wine production data (vintage, region, variety, production volume); (2) Use Python/pandas to clean the data, handle missing values, convert units to consistent format (e.g., litres), and create a derived column for production efficiency (volume per region); (3) Load the cleaned data into a SQLite database (create table schema); (4) Write SQL queries to: find the top 3 wine varieties by total production volume, calculate region-wise average production over time using a window function, and identify regions with year-over-year production growth. Expected output: SQLite .db file + a Python script with inline SQL queries + results showing top varieties, regional trends, and growth analysis._
-  📦 Dataset: `Australian Wine Production Statistics — Wine Australia (wineaustralia.com data)`
-  📁 Submit as: `quest3_2026-12-26.py`
+  📁 Submit as: `quest2_2026-12-27.py`
+- [ ] ⚡ **Combined Quest:** Australian Wine Production Analysis: Python ETL + SQL Analytics
+  _Build an end-to-end pipeline: (1) Use Python/pandas to scrape or load Australian wine production statistics (by region and vintage year). Clean the data: handle null values, standardise region names, convert production volumes to consistent units (tonnes). Save to PostgreSQL/SQLite table wine_production with columns (region, vintage_year, varietal, production_tonnes, value_aud). (2) Write SQL queries using window functions to: calculate year-over-year growth by region (LAG function), rank regions by production volume within each vintage (RANK), create a CTE to identify top 3 growth regions. Expected output: SQL result set showing region, vintage_year, production_tonnes, yoy_growth_percent, regional_rank._
+  📦 Dataset: `Australian Wine Production Statistics — wineaustralia.com or Kaggle`
+  📁 Submit as: `quest3_2026-12-27.py`
 <!-- VRAB_QUESTS_END -->
 
 ---
