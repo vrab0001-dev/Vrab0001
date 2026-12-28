@@ -21,29 +21,29 @@
   "quests_completed": [
     "SQL Raid: Restructure Indian Govt CPI Data"
   ],
-  "last_sync": "2026-12-27 14:10 AEDT",
+  "last_sync": "2026-12-28 14:42 AEDT",
   "daily_quests": [
     {
       "type": "SQL",
-      "title": "ASX 200 Volatility Ranking with Window Functions",
-      "description": "Using ASX 200 historical price data, calculate the 30-day rolling volatility (standard deviation of daily returns) for each stock. Use window functions to rank stocks by volatility within each month, identifying the top 5 most volatile stocks per month. Include a CTE to calculate daily percentage returns first, then apply ROW_NUMBER() to rank volatility tiers. Expected output: stock_code, trading_date, monthly_rank, volatility_30day, ordered by date and rank.",
-      "dataset": "ASX 200 Historical Stock Prices \u2014 Kaggle",
+      "title": "ASX 200 Volatility Rankings with Window Functions",
+      "description": "Using ASX 200 historical price data, calculate the 30-day rolling standard deviation of daily returns for each stock. Use window functions (ROW_NUMBER, LAG) to rank stocks by volatility on the most recent date. Create a CTE to identify the top 10 most volatile stocks and bottom 10 least volatile stocks. Expected output: a table showing stock symbol, current price, 30-day volatility rank, volatility score, and volatility category (High/Medium/Low).",
+      "dataset": "ASX 200 Historical Prices \u2014 Kaggle",
       "file_ext": ".sql"
     },
     {
       "type": "Python",
-      "title": "NSW Road Crash Data Cleaning & Aggregation Pipeline",
-      "description": "Download NSW Road Crash Data and build a Python script using pandas to: (1) load the CSV, (2) handle missing values in Severity and Crash_Type columns using mode imputation, (3) standardise Street names (strip whitespace, convert to title case), (4) create a new column Crash_Hour from Crash_Time, (5) filter crashes with Injury_Count > 0, (6) group by LGA and Crash_Hour to find peak crash hours per local government area, (7) export results to crash_summary.csv. Expected output: LGA, Crash_Hour, Injury_Count_Total, Crash_Count.",
+      "title": "NSW Road Crash Data Cleaning & Aggregation",
+      "description": "Download NSW Road Crash Data and clean the dataset by: (1) handling missing values in severity and crash type columns, (2) standardizing date formats, (3) removing duplicate records based on crash ID, (4) converting speed zone to numeric type, (5) creating a new feature for crash hour from timestamp. Then aggregate crashes by local government area and severity level, calculating crash count, average number of vehicles involved, and percentage of fatal crashes. Export results to a clean CSV file.",
       "dataset": "NSW Road Crash Data \u2014 data.nsw.gov.au",
       "file_ext": ".py"
     },
     {
       "type": "Combined",
-      "title": "Australian Wine Production Analysis: Python ETL + SQL Analytics",
-      "description": "Build an end-to-end pipeline: (1) Use Python/pandas to scrape or load Australian wine production statistics (by region and vintage year). Clean the data: handle null values, standardise region names, convert production volumes to consistent units (tonnes). Save to PostgreSQL/SQLite table wine_production with columns (region, vintage_year, varietal, production_tonnes, value_aud). (2) Write SQL queries using window functions to: calculate year-over-year growth by region (LAG function), rank regions by production volume within each vintage (RANK), create a CTE to identify top 3 growth regions. Expected output: SQL result set showing region, vintage_year, production_tonnes, yoy_growth_percent, regional_rank.",
-      "dataset": "Australian Wine Production Statistics \u2014 wineaustralia.com or Kaggle",
+      "title": "Weather-Wildfire Correlation Analysis Pipeline",
+      "description": "Build an end-to-end Python + SQL pipeline: (1) Use Python to load Australian Weather observations (temperature, humidity, rainfall) and Australian Wildfire dataset, clean and merge them by date and location (create a location matching function). (2) Store the merged dataset in a local SQLite database. (3) Write SQL queries to calculate: monthly fire incidence rates, correlation between temperature/rainfall and fire occurrences using window functions to calculate 7-day moving averages, and identify high-risk months/regions. (4) Export a summary report showing top 5 regions by fire risk and weather patterns that precede fires. Expected deliverables: cleaned CSV, SQLite database, SQL analysis file, and a summary report.",
+      "dataset": "Australian Weather Observations (Bureau of Meteorology / Kaggle) + Australian Wildfire Dataset \u2014 Kaggle",
       "file_ext": ".py + .sql"
     }
   ],
-  "last_quest_date": "2026-12-27"
+  "last_quest_date": "2026-12-28"
 }
