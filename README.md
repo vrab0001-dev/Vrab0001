@@ -13,7 +13,7 @@
 | 🎖️ Title | Data Cadet |
 | ⚡ Level | 1 |
 | 💠 Total XP | 9  |
-| 📅 Last Sync | 2026-12-28 14:42 AEDT |
+| 📅 Last Sync | 2026-12-29 16:07 AEDT |
 
 **XP Progress:** `██████████████████░░ 9/10 XP`
 
@@ -29,18 +29,18 @@
 ### 📜 DAILY QUEST LOG
 
 <!-- VRAB_QUESTS_START -->
-- [ ] 🗄️ **SQL Quest:** ASX 200 Volatility Rankings with Window Functions
-  _Using ASX 200 historical price data, calculate the 30-day rolling standard deviation of daily returns for each stock. Use window functions (ROW_NUMBER, LAG) to rank stocks by volatility on the most recent date. Create a CTE to identify the top 10 most volatile stocks and bottom 10 least volatile stocks. Expected output: a table showing stock symbol, current price, 30-day volatility rank, volatility score, and volatility category (High/Medium/Low)._
+- [ ] 🗄️ **SQL Quest:** ASX 200 Volatility Analysis with Window Functions
+  _Using ASX 200 historical prices dataset, calculate the 20-day rolling average price and volatility (standard deviation) for each stock using window functions. Then identify the top 10 stocks by volatility in the last quarter. Use a CTE to first calculate daily returns, then a second CTE to compute rolling statistics using ROW_NUMBER and PARTITION BY. Expected output: stock symbol, current price, 20-day rolling average, rolling volatility, and rank by volatility._
   📦 Dataset: `ASX 200 Historical Prices — Kaggle`
-  📁 Submit as: `quest1_2026-12-28.sql`
-- [ ] 🐍 **Python Quest:** NSW Road Crash Data Cleaning & Aggregation
-  _Download NSW Road Crash Data and clean the dataset by: (1) handling missing values in severity and crash type columns, (2) standardizing date formats, (3) removing duplicate records based on crash ID, (4) converting speed zone to numeric type, (5) creating a new feature for crash hour from timestamp. Then aggregate crashes by local government area and severity level, calculating crash count, average number of vehicles involved, and percentage of fatal crashes. Export results to a clean CSV file._
+  📁 Submit as: `quest1_2026-12-29.sql`
+- [ ] 🐍 **Python Quest:** NSW Road Crash Data Cleaning and Aggregation
+  _Download NSW Road Crash Data (contains crash records with location, severity, vehicle type, weather conditions). Clean the dataset by handling missing values in key columns (use forward fill for temporal data, mode for categorical). Remove duplicate records based on crash ID and timestamp. Then aggregate crashes by Local Government Area (LGA) and severity level, calculating count, injury rate, and average number of vehicles involved. Export cleaned data and aggregation results to separate CSV files with descriptive headers._
   📦 Dataset: `NSW Road Crash Data — data.nsw.gov.au`
-  📁 Submit as: `quest2_2026-12-28.py`
-- [ ] ⚡ **Combined Quest:** Weather-Wildfire Correlation Analysis Pipeline
-  _Build an end-to-end Python + SQL pipeline: (1) Use Python to load Australian Weather observations (temperature, humidity, rainfall) and Australian Wildfire dataset, clean and merge them by date and location (create a location matching function). (2) Store the merged dataset in a local SQLite database. (3) Write SQL queries to calculate: monthly fire incidence rates, correlation between temperature/rainfall and fire occurrences using window functions to calculate 7-day moving averages, and identify high-risk months/regions. (4) Export a summary report showing top 5 regions by fire risk and weather patterns that precede fires. Expected deliverables: cleaned CSV, SQLite database, SQL analysis file, and a summary report._
-  📦 Dataset: `Australian Weather Observations (Bureau of Meteorology / Kaggle) + Australian Wildfire Dataset — Kaggle`
-  📁 Submit as: `quest3_2026-12-28.py`
+  📁 Submit as: `quest2_2026-12-29.py`
+- [ ] ⚡ **Combined Quest:** Australian Weather Data ETL Pipeline
+  _Build a Python script that reads Bureau of Meteorology observations data (temperature, rainfall, wind speed) for 3 major Australian cities over the past 12 months. Use pandas to clean data (handle missing values, standardise date formats, remove outliers using IQR method). Create a SQLite database with a schema for weather observations including date, city, temperature, rainfall, wind_speed. Insert cleaned data using Python. Then run SQL queries to: (1) Find the hottest day per city, (2) Calculate monthly average rainfall per city using window functions, (3) Identify anomalies (days where temperature was 2+ standard deviations from monthly mean). Output summary statistics and anomaly report._
+  📦 Dataset: `Australian Weather Observations — Bureau of Meteorology / Kaggle`
+  📁 Submit as: `quest3_2026-12-29.py`
 <!-- VRAB_QUESTS_END -->
 
 ---
