@@ -13,7 +13,7 @@
 | 🎖️ Title | Data Cadet |
 | ⚡ Level | 1 |
 | 💠 Total XP | 9  |
-| 📅 Last Sync | 2026-12-31 15:06 AEDT |
+| 📅 Last Sync | 2027-01-01 15:23 AEDT |
 
 **XP Progress:** `██████████████████░░ 9/10 XP`
 
@@ -29,18 +29,18 @@
 ### 📜 DAILY QUEST LOG
 
 <!-- VRAB_QUESTS_START -->
-- [ ] 🗄️ **SQL Quest:** ASX 200 Volatility Rankings with Window Functions
-  _Using ASX 200 historical price data, calculate the 30-day rolling standard deviation of daily returns for each stock. Use window functions (ROW_NUMBER, LAG) to identify stocks with the highest volatility in the most recent trading month. Rank them and show the top 10 most volatile stocks with their average closing price, volatility score, and rank. Use a CTE to structure the rolling calculation._
+- [ ] 🗄️ **SQL Quest:** ASX 200 Stock Performance Rankings with Moving Averages
+  _Using ASX 200 historical price data, write a SQL query with window functions to: (1) Calculate a 20-day moving average of closing prices for each stock using AVG() OVER(), (2) Rank stocks by their current price relative to their 20-day moving average (premium/discount %), (3) Use ROW_NUMBER() to identify the top 5 gainers and bottom 5 losers in the last 30 days, (4) Return columns: stock_code, current_price, moving_avg_20d, price_vs_ma_pct, rank_gainers, rank_losers. Filter for ASX 200 constituent stocks only._
   📦 Dataset: `ASX 200 Historical Prices — Kaggle`
-  📁 Submit as: `quest1_2026-12-31.sql`
-- [ ] 🐍 **Python Quest:** NSW Road Crash Data Cleaning & Aggregation
-  _Download NSW Road Crash Data and clean it by handling missing values in severity, crash type, and location fields. Standardise date formats, remove duplicate records, and categorise crashes by severity level (fatal, serious injury, non-injury). Create a summary CSV output showing crash frequency by local government area (LGA), severity, and month. Document all data quality issues found and transformations applied._
+  📁 Submit as: `quest1_2027-01-01.sql`
+- [ ] 🐍 **Python Quest:** NSW Road Crash Data Cleaning & Risk Score Pipeline
+  _Download NSW Road Crash Data (contains crash location, severity, vehicle count, weather conditions, time). Write a Python/pandas script to: (1) Handle missing values in crash_severity and weather_condition columns (impute or drop as appropriate), (2) Standardise location data by removing duplicates caused by spelling variations, (3) Create a risk_score feature (0-100) based on crash_severity weight, number_of_vehicles, and time_of_day (night crashes weighted higher), (4) Filter crashes from last 12 months only, (5) Export cleaned dataset with risk_score to a new CSV file. Document your data quality checks._
   📦 Dataset: `NSW Road Crash Data — data.nsw.gov.au`
-  📁 Submit as: `quest2_2026-12-31.py`
-- [ ] ⚡ **Combined Quest:** Australian Weather & Wildfire Risk Analysis Pipeline
-  _Build a Python script that extracts Australian Bureau of Meteorology weather observations (temperature, rainfall, wind speed) and joins it with wildfire incident data from Kaggle. Load both datasets into a local SQLite database. Use SQL to identify weather patterns preceding major wildfire events (high temp + low rainfall + high wind in 7-day windows). Generate a risk summary showing which regions had dangerous weather conditions and correlate with actual fire incidents. Output: cleaned CSV of high-risk periods and a SQL query documenting the analysis._
-  📦 Dataset: `Australian Weather Observations — Bureau of Meteorology / Kaggle; Australian Wildfire Dataset — Kaggle`
-  📁 Submit as: `quest3_2026-12-31.py`
+  📁 Submit as: `quest2_2027-01-01.py`
+- [ ] ⚡ **Combined Quest:** ABS Census Demographic Analysis: Population Density & Urban Growth Trends
+  _Combine Python and SQL in a data pipeline: (1) Using Python/pandas, load ABS Census 2021 data (suburb-level population, area, demographics) and clean it—handle postcodes with missing area data, standardise suburb names, calculate population_density = population / area_km2, (2) Export cleaned data to a CSV, (3) Create a SQL schema and load the CSV into a local database (SQLite or PostgreSQL), (4) Write a SQL query with CTEs to identify: suburbs with >500 people/km2 density, year-on-year growth rate using LAG() window function (comparing 2016 vs 2021 census), top 10 fastest-growing suburbs by absolute population increase, (5) Output a results table with suburb_name, density_2021, growth_rate_pct, population_2021, population_2016. Provide both the Python script and SQL query._
+  📦 Dataset: `ABS Census 2021 — abs.gov.au`
+  📁 Submit as: `quest3_2027-01-01.py`
 <!-- VRAB_QUESTS_END -->
 
 ---
